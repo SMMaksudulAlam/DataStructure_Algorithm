@@ -14,14 +14,13 @@ class Solution:
                 ans = combine3(ind-1, cnt-1, rem-nums[ind])
                 if(ans != None):
                     for e in ans:
-                        a = e[:] + [nums[ind]]
-                        fin_ans.append(a)
+                        e.append(nums[ind])
+                        fin_ans.append(e)
 
             ans = combine3(ind-1, cnt, rem)
             if(ans != None):
                 for e in ans:
-                    a = e[:]
-                    fin_ans.append(a)
+                    fin_ans.append(e)
             
             if(len(fin_ans)!=0):
                 return fin_ans
