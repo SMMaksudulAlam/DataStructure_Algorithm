@@ -5,8 +5,8 @@ class Solution:
         t = 0
         ans = [-1]*len(arrival)
 
-        ex = []
-        en = []
+        ex = deque()
+        en = deque()
 
         ind = 0
         while(True):
@@ -15,9 +15,9 @@ class Solution:
 
             while(ind < len(arrival) and arrival[ind] <= t):
                 if(state[ind] == 1):
-                    hq.heappush(ex, ind)
+                    ex.append(ind)
                 else:
-                    hq.heappush(en, ind)
+                    en.append(ind)
                 ind += 1
 
             if(not ex and not en):
@@ -27,19 +27,19 @@ class Solution:
             else:
                 if(ex and en):
                     if(prev_state == 1):
-                        ind_ = hq.heappop(ex)
+                        ind_ = ex.popleft()
                         ans[ind_] = t
                     else:
-                        ind_ = hq.heappop(en)
+                        ind_ = en.popleft()
                         ans[ind_] = t
 
                 elif(ex):
-                    ind_ = hq.heappop(ex)
+                    ind_ = ex.popleft()
                     ans[ind_] = t
                     prev_state = 1
 
                 elif(en):
-                    ind_ = hq.heappop(en)
+                    ind_ = en.popleft()
                     ans[ind_] = t
                     prev_state = 0
                 else:
@@ -47,4 +47,5 @@ class Solution:
             t+=1
         return ans
 
-        #TC --> O(nlogn)
+        #TC --> O(nlogn) in previous i used heap
+        #TC --> O(n), i don't need a heap, can use deque as the arrival is already sorted
