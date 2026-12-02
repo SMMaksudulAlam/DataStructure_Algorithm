@@ -1,6 +1,10 @@
 class Solution:
     def splitPainting(self, segments: list[list[int]]) -> list[list[int]]:
-        track = [[] for _ in range(10**5 + 1)]
+
+        maxi = 0
+        for s, e, c in segments:
+            maxi = max(maxi, e)
+        track = [[] for _ in range(maxi + 1)]
 
         for s, e, c in segments:
             track[s].append(c)
