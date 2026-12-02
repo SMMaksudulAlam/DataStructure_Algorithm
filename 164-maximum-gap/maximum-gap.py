@@ -1,6 +1,5 @@
 class Solution:
     def maximumGap(self, nums: list[int]) -> int:
-        nums = set(nums)
         if(len(nums)<2):
             return 0
         """
@@ -55,11 +54,16 @@ class Solution:
         """
         # the above can handle 2*10**5 range only
         # can we use bucket sorting approach?
+        # i tried traditional bucket sort with size 10000 in the last successful submission, but it ultimately ended up with O(nlogn) time complexity. 
+
+        # the following one explotis a nice way to fixing the size of each bucket, in the best case, the bucket size is the answer.
 
         maxi = max(nums)
         mini = min(nums)
         total_gap = maxi-mini
-        bucket_size = (total_gap)//(len(nums)-1)
+        if(total_gap == 0):
+            return 0
+        bucket_size = max(1, (total_gap)//(len(nums)))
         bucket_count = total_gap //(bucket_size) + 1
         buckets = [[] for _ in range(bucket_count)]
 
@@ -77,4 +81,4 @@ class Solution:
                     cur_mini = min(bckt)
                     ans = max(ans, cur_mini - prev_maxi)
                     prev_maxi = max(bckt)
-        return ans 
+        return ans
