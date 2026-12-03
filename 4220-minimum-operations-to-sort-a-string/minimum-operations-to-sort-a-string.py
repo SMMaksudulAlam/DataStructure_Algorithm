@@ -1,16 +1,16 @@
 class Solution:
     def minOperations(self, s: str) -> int:
-        #already sorted = 0
-        #low on right: a) last elem in first = 3, else 2
-        #low not right: if high in right 1, else 2
-        #low at left, not right = 1
+        srted = True
 
-        s_ = sorted(s)
-        s_ = "".join(s_)
-        if(s == s_):
+        for i in range(1, len(s)):
+            if(ord(s[i]) < ord(s[i-1])):
+                srted = False
+                break
+
+        if(srted):
             return 0
 
-        if(s_ == s[::-1] and len(s) == 2):
+        if(len(s) == 2):
             return -1
         
         f_elem = ord('z')
