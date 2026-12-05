@@ -51,6 +51,7 @@ class Solution:
         """
         #this shit also fails
         
+        """
         one_del = -math.inf
         no_del = arr[0]
         ans = arr[0]
@@ -59,5 +60,16 @@ class Solution:
             one_del = max(no_del, one_del + e)
             no_del = max(e, no_del+e)
             ans = max(ans, one_del, no_del)
+        return ans
+        """
+
+        no_del = -math.inf
+        one_del = -math.inf
+        ans = -math.inf
+
+        for e in arr:
+            one_del = max(one_del+e, no_del)
+            no_del = max(no_del+e, e)
+            ans = max(ans, no_del, one_del)
         return ans
         
