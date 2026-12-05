@@ -29,38 +29,33 @@ class TreeAncestor:
 
     def __init__(self, n: int, parent: list[int]):
         self.sp_matrix = {}
-        self.distances = [1]
         for i in range(n):
             self.sp_matrix[(i, 1)] = parent[i]
         
-        p = 1
-        while(2**p <= (5*(10**4))):
-            total_dis = 2**p
-            self.distances.append(total_dis)
-            intermediate_dis = 2**(p-1)
+        cur_dis = 2
+        while(cur_dis < (5*(10**4))):
+            intermediate_dis = cur_dis // 2
             for i in range(n):
                 if((i, intermediate_dis) in self.sp_matrix):
                     intermediate_node = self.sp_matrix[(i, intermediate_dis)]
                     if((intermediate_node, intermediate_dis) in self.sp_matrix):
-                        self.sp_matrix[(i, total_dis)] = self.sp_matrix[(intermediate_node, intermediate_dis)]
-                
-            p+=1
+                        self.sp_matrix[(i, cur_dis)] = self.sp_matrix[(intermediate_node, intermediate_dis)]
+            cur_dis *= 2
         return
 
     def getKthAncestor(self, node: int, k: int) -> int:
         if((node, k) in self.sp_matrix):
             return self.sp_matrix[(node, k)]
 
-        ind = bisect_left(self.distances, k)
-        if(ind == len(self.distances)):
-            ind-=1
-        elif(self.distances[ind] > k):
-            ind -= 1
-        dis = self.distances[ind]
+        dis = 1
+        shift = 1
+        while((1 << shift) < k):
+            dis *= 2
+            shift += 1
 
         if((node, dis) not in self.sp_matrix):
             return -1
-        
+
         next_nde = self.sp_matrix[(node, dis)]
         next_dis = k - dis
         return self.getKthAncestor(next_nde, next_dis)
