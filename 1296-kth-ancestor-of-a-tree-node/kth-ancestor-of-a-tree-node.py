@@ -33,7 +33,7 @@ class TreeAncestor:
             self.sp_matrix[(i, 1)] = parent[i]
         
         cur_dis = 2
-        while(cur_dis < (5*(10**4))):
+        while(cur_dis < n):
             intermediate_dis = cur_dis // 2
             for i in range(n):
                 if((i, intermediate_dis) in self.sp_matrix):
@@ -54,7 +54,6 @@ class TreeAncestor:
             dis *= 2
             shift += 1
         """
-        
         highest_set_bit = k.bit_length() - 1
         dis = 1 << highest_set_bit
 
