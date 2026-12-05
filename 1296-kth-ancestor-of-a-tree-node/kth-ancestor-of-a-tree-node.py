@@ -46,12 +46,17 @@ class TreeAncestor:
     def getKthAncestor(self, node: int, k: int) -> int:
         if((node, k) in self.sp_matrix):
             return self.sp_matrix[(node, k)]
-
+        
+        """
         dis = 1
         shift = 1
         while((1 << shift) < k):
             dis *= 2
             shift += 1
+        """
+        
+        highest_set_bit = k.bit_length() - 1
+        dis = 1 << highest_set_bit
 
         if((node, dis) not in self.sp_matrix):
             return -1
