@@ -3,9 +3,6 @@ class Solution:
         ans = -inf
         sm = 0
         for n in nums:
-            if(sm>=0):
-                sm += n
-            else:
-                sm = n
+            sm = max(n, sm+n)
             ans = max(ans, sm)
         return ans
