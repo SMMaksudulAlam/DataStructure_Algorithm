@@ -1,21 +1,21 @@
+limit = 10**7
+primes = [True]*(limit)
+primes[0] = False
+primes[1] = False
+
+i = 2
+
+while(i*i <= limit):
+    if(primes[i]==True):
+        ind = i + i
+        while(ind < limit):
+            primes[ind] = False
+            ind += i
+    i+=1
+
+
 class Solution:
     def longestGoodSubsequence(self, nums: list[int]) -> int:
-        limit = max(nums) - min(nums) + 1
-        primes = [True]*(limit)
-        primes[0] = False
-        if(limit > 1):
-            primes[1] = False
-
-        i = 2
-
-        while(i*i<=limit):
-            if(primes[i]==True):
-                ind = i + i
-                while(ind < limit):
-                    primes[ind] = False
-                    ind += i
-            i+=1
-
         cnt = []
         for i in range(len(nums)):
             ar = [1]*(len(nums))
