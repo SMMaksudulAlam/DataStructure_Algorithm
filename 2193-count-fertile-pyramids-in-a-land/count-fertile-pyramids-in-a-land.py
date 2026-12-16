@@ -1,5 +1,6 @@
 class Solution:
     def countPyramids(self, grid: list[list[int]]) -> int:
+        """
         row = len(grid)
         col = len(grid[0])
         top_to_bottom = [[0]*col for _ in range(row)]
@@ -67,4 +68,40 @@ class Solution:
                             count += (itr-1)
 
         return count
-            
+
+        #TC --> O(m*n*n)
+        """
+
+        row = len(grid)
+        col = len(grid[0])
+        pyramid = [[0]*col for _ in range(row)]
+        inv_pyramid = [[0]*col for _ in range(row)]
+
+        for r in range(row):
+            for c in range(col):
+                pyramid[r][c] = grid[r][c]
+
+        for r in range(row-2, -1, -1):
+            for c in range(1, col-1, 1):
+                if(pyramid[r][c] == 1):
+                    mini = min(pyramid[r+1][c-1], pyramid[r+1][c], pyramid[r+1][c+1])
+                    pyramid[r][c] = mini + 1
+        
+        for r in range(row):
+            for c in range(col):
+                inv_pyramid[r][c] = grid[r][c]
+
+        for r in range(1, row, 1):
+            for c in range(1, col-1, 1):
+                if(inv_pyramid[r][c] == 1):
+                    mini = min(inv_pyramid[r-1][c-1], inv_pyramid[r-1][c], inv_pyramid[r-1][c+1])
+                    inv_pyramid[r][c] = mini + 1
+        
+        count = 0
+        for r in range(row):
+            for c in range(col):
+                if(pyramid[r][c]>1):
+                    count += (pyramid[r][c] - 1)
+                if(inv_pyramid[r][c]>1):
+                    count += (inv_pyramid[r][c] - 1)
+        return count
