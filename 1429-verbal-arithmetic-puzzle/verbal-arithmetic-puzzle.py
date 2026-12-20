@@ -3,7 +3,7 @@ class Solution:
         for w in words:
             if(len(w)>len(result)):
                 return False
-                
+
         first_letters = set()
         for i, w in enumerate(words):
             if(len(w)>1):
@@ -19,12 +19,17 @@ class Solution:
         dic = {}
 
         def assign(col, row, carry):
+            if(col == len(result)):
+                if(carry == 0):
+                    return True
+                return False
+
             if(row == len(words)):
                 ch = result[col]
                 if(ch in dic):
                     if(dic[ch] != carry%10):
                         return False
-                    return solve(col+1, carry//10)
+                    return assign(col+1, 0, carry//10)
                 else:
                     d = carry % 10
                     new_carry = carry // 10
@@ -34,7 +39,7 @@ class Solution:
                         return False
                     dic[ch] = d
                     occupied.add(d)
-                    if(solve(col+1, new_carry)):
+                    if(assign(col+1, 0, new_carry)):
                         return True
                     del dic[ch]
                     occupied.remove(d)
@@ -64,12 +69,6 @@ class Solution:
                 occupied.remove(val)
             return False
 
-        def solve(col, carry):
-            if(col == len(result)):
-                if(carry == 0):
-                    return True
-                return False
-            return assign(col, 0, carry)
 
-        res = solve(0, 0)
+        res = assign(0, 0, 0)
         return res
