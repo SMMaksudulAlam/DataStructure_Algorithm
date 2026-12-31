@@ -1,3 +1,4 @@
+"""
 class node:
     def __init__(self, ch = ''):
         self.ch = ch
@@ -88,6 +89,51 @@ class TextEditor:
             cur = cur.prev
         
         s += cur.ch
+        return s[::-1]
+
+"""
+#this works perfectly fine
+#but following one is more interesting
+
+class TextEditor:
+
+    def __init__(self):
+        self.left = deque()
+        self.right = deque()
+        return
+
+    def addText(self, text: str) -> None:
+        for ch in text:
+            self.left.append(ch)
+
+    def deleteText(self, k: int) -> int:
+        count = 0
+        while(self.left and count < k):
+            self.left.pop()
+            count += 1
+        return count
+
+
+    def cursorLeft(self, k: int) -> str:
+        count = 0
+        while(self.left and count < k):
+            self.right.appendleft(self.left.pop())
+            count += 1
+        
+        s = ""
+        for i in range(min(10, len(self.left))):
+            s += self.left[-(i+1)]
+        return s[::-1]
+            
+
+    def cursorRight(self, k: int) -> str:
+        count = 0
+        while(self.right and count < k):
+            self.left.append(self.right.popleft())
+            count += 1
+        s = ""
+        for i in range(min(10, len(self.left))):
+            s += self.left[-(i+1)]
         return s[::-1]
 
 
